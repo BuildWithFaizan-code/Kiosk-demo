@@ -1,4 +1,3 @@
-import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -495,17 +494,11 @@ class _HoverableActionCardState extends State<_HoverableActionCard> with SingleT
                   ),
                 ),
                 
-                // 2. Glassmorphic Blur Layer
+                // 2. Translucent alabaster glass tint layer (avoids CanvasKit BackdropFilter dark edge vignette on Web)
                 Positioned.fill(
-                  child: BackdropFilter(
-                    filter: ImageFilter.blur(
-                      sigmaX: _isHovered ? AppTheme.glassHoverBlur : AppTheme.glassBlur,
-                      sigmaY: _isHovered ? AppTheme.glassHoverBlur : AppTheme.glassBlur,
-                    ),
-                    child: Container(
-                      color: Colors.white.withValues(
-                        alpha: _isHovered ? 0.35 : 0.25, // High transparency to let background light pass
-                      ),
+                  child: Container(
+                    color: Colors.white.withValues(
+                      alpha: _isHovered ? 0.72 : 0.58,
                     ),
                   ),
                 ),
