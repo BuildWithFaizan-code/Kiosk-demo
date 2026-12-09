@@ -1,0 +1,271 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>L'Élite Grand - Reservation Review</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&amp;family=Hanken+Grotesk:wght@400;600&amp;display=swap" rel="stylesheet">
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-error-container": "#93000a",
+                        "secondary-fixed-dim": "#8ed6aa",
+                        "tertiary-fixed": "#ffdbcf",
+                        "surface-tint": "#735c00",
+                        "on-tertiary-container": "#653a2b",
+                        "on-secondary-fixed": "#002111",
+                        "surface-container": "#f0eded",
+                        "on-primary-fixed": "#241a00",
+                        "inverse-primary": "#e9c349",
+                        "tertiary-container": "#e1a591",
+                        "surface-variant": "#e5e2e1",
+                        "on-background": "#1c1b1b",
+                        "on-surface-variant": "#4d4635",
+                        "surface-bright": "#fcf9f8",
+                        "primary-fixed": "#ffe088",
+                        "surface-dim": "#dcd9d9",
+                        "surface-container-low": "#f6f3f2",
+                        "secondary": "#226b47",
+                        "primary": "#735c00",
+                        "surface": "#fcf9f8",
+                        "secondary-fixed": "#a9f3c5",
+                        "on-secondary": "#ffffff",
+                        "on-primary-container": "#554300",
+                        "tertiary-fixed-dim": "#f6b8a4",
+                        "on-secondary-container": "#29714d",
+                        "tertiary": "#825342",
+                        "error-container": "#ffdad6",
+                        "on-tertiary-fixed": "#321206",
+                        "inverse-on-surface": "#f3f0ef",
+                        "on-tertiary-fixed-variant": "#673c2d",
+                        "error": "#ba1a1a",
+                        "inverse-surface": "#313030",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary-fixed-variant": "#574500",
+                        "surface-container-highest": "#e5e2e1",
+                        "surface-container-high": "#eae7e7",
+                        "outline": "#7f7663",
+                        "on-primary": "#ffffff",
+                        "primary-fixed-dim": "#e9c349",
+                        "on-secondary-fixed-variant": "#005232",
+                        "on-error": "#ffffff",
+                        "background": "#fcf9f8",
+                        "secondary-container": "#a9f3c5",
+                        "primary-container": "#d4af37",
+                        "outline-variant": "#d0c5af",
+                        "on-tertiary": "#ffffff",
+                        "on-surface": "#1c1b1b"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "gutter": "24px",
+                        "margin-mobile": "20px",
+                        "margin-desktop": "64px",
+                        "container-max": "1440px",
+                        "unit": "8px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Playfair Display"],
+                        "label-md": ["Hanken Grotesk"],
+                        "display-lg": ["Playfair Display"],
+                        "body-md": ["Hanken Grotesk"],
+                        "headline-md": ["Playfair Display"],
+                        "headline-lg-mobile": ["Playfair Display"],
+                        "body-lg": ["Hanken Grotesk"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["40px", {"lineHeight": "1.2", "fontWeight": "500"}],
+                        "label-md": ["14px", {"lineHeight": "1.0", "letterSpacing": "0.1em", "fontWeight": "600"}],
+                        "display-lg": ["64px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "500"}],
+                        "headline-lg-mobile": ["32px", {"lineHeight": "1.2", "fontWeight": "500"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+        }
+        .chasing-light-border {
+            border: 1px solid transparent;
+            background-image: linear-gradient(#fcf9f8, #fcf9f8), linear-gradient(135deg, #E5A995 0%, rgba(229, 169, 149, 0) 50%, #E5A995 100%);
+            background-origin: border-box;
+            background-clip: padding-box, border-box;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        .step-active {
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.3);
+        }
+    </style>
+</head>
+<body class="bg-surface font-body-md text-on-surface selection:bg-primary-container selection:text-on-primary-container min-h-screen flex flex-col overflow-x-hidden">
+<!-- Top AppBar (from Shared Components) -->
+<header class="fixed top-0 left-0 w-full z-50 bg-surface/50 dark:bg-surface/30 backdrop-blur-3xl border-b border-outline-variant/30 shadow-sm shadow-primary/10">
+<div class="flex justify-between items-center w-full px-margin-desktop py-8 max-w-container-max mx-auto">
+<button class="text-primary hover:opacity-80 transition-opacity flex items-center gap-2">
+<span class="material-symbols-outlined" data-icon="language">language</span>
+<span class="font-label-md text-label-md">EN</span>
+</button>
+<h1 class="font-display-lg text-headline-md tracking-widest text-primary">L'ÉLITE GRAND</h1>
+<div class="flex items-center gap-4"><button class="text-primary hover:opacity-80 transition-opacity"><span class="material-symbols-outlined">home</span></button><button class="text-primary hover:opacity-80 transition-opacity"><span class="material-symbols-outlined">help_outline</span></button><button class="text-primary hover:opacity-80 transition-opacity"><span class="material-symbols-outlined">info</span></button></div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-grow flex flex-col items-center pt-40 pb-32 px-margin-desktop max-w-[900px] mx-auto w-full">
+<!-- Progress Indicator -->
+<div class="flex items-center gap-4 mb-16">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary flex items-center justify-center text-white font-label-md text-label-md">1</div>
+<div class="h-[1px] w-8 bg-outline-variant"></div>
+<div class="w-12 h-12 rounded-full border-2 border-primary-container bg-surface flex items-center justify-center text-primary font-label-md text-label-md step-active">2</div>
+<div class="h-[1px] w-8 bg-outline-variant"></div>
+<div class="w-10 h-10 rounded-full border border-outline-variant flex items-center justify-center text-outline font-label-md text-label-md">3</div>
+<div class="h-[1px] w-8 bg-outline-variant"></div>
+<div class="w-10 h-10 rounded-full border border-outline-variant flex items-center justify-center text-outline font-label-md text-label-md">4</div>
+</div>
+<div class="ml-4">
+<p class="font-label-md text-label-md text-primary tracking-[0.2em] uppercase">Step 2 of 4</p>
+</div>
+</div>
+<!-- Header Section -->
+<div class="text-center mb-12">
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-4">Confirm Your Stay</h2>
+<p class="font-body-lg text-on-surface-variant max-w-lg mx-auto">Please review your reservation details below before proceeding to identity verification.</p>
+</div>
+<!-- Reservation Summary Card -->
+<div class="w-full glass-panel chasing-light-border rounded-xl p-10 shadow-lg shadow-primary/5 flex flex-col md:flex-row gap-10">
+<!-- Room Image -->
+<div class="w-full md:w-1/3 aspect-[4/5] rounded-lg overflow-hidden relative group">
+<div class="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent z-10"></div>
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="A luxurious hotel suite with high-key lighting, featuring a king-sized bed with cream-colored silk linens, a large floor-to-ceiling window overlooking a pristine emerald garden. The interior design is minimalist yet prestigious, with soft rose gold accents on the lamps and furniture legs, reflecting the L'Élite Grand's ultra-luxury aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCvZ6DA9FcHITRysbw1iDaqYZOh_CtwuoyVijh6KtkAfODoC5afVB9lHMq6KngG7uh0bGCYbdBQx-GPrwvnXXk4f2Slr86lP9NgZbzviJ72ufh5rNvk-g0k3TlhdaSYroey9tToIuOBUZlh4k20_PFqu7G_gAiQhJWxFVTL1OScxWd4dtsC7GyzNjySnO6kBZavJAdM2tMaqMWoqamAklr3pax44YUMQ3YUlyWPLJJWrNpuzGCzVMxs0xxEOknvg99lWuWcUgOJzXdU">
+<div class="absolute bottom-4 left-4 z-20">
+<span class="bg-white/90 backdrop-blur px-3 py-1 rounded-full font-label-md text-[10px] tracking-widest text-secondary uppercase">Preview</span>
+</div>
+</div>
+<!-- Details Content -->
+<div class="w-full md:w-2/3 flex flex-col justify-between">
+<div>
+<div class="flex justify-between items-start mb-6">
+<div>
+<p class="font-label-md text-label-md text-primary-container mb-1 uppercase tracking-widest">Guest Name</p>
+<h3 class="font-headline-md text-headline-md">Julian Alexander Vance</h3>
+</div>
+<div class="bg-secondary/10 px-4 py-2 rounded-full">
+<p class="font-label-md text-label-md text-secondary">RESERVATION: #LX-9902</p>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-y-8 mb-8">
+<div>
+<p class="font-label-md text-label-md text-primary-container mb-2 uppercase tracking-widest">Check-In</p>
+<p class="font-body-lg">Oct 14, 2023</p>
+<p class="text-on-surface-variant text-sm">After 15:00</p>
+</div>
+<div>
+<p class="font-label-md text-label-md text-primary-container mb-2 uppercase tracking-widest">Check-Out</p>
+<p class="font-body-lg">Oct 19, 2023</p>
+<p class="text-on-surface-variant text-sm">Before 11:00</p>
+</div>
+<div class="col-span-2">
+<p class="font-label-md text-label-md text-primary-container mb-2 uppercase tracking-widest">Room Type</p>
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary" data-icon="hotel_class">hotel_class</span>
+<p class="font-body-lg font-semibold">Executive Sanctuary</p>
+</div>
+</div>
+</div>
+</div>
+<div class="pt-8 border-t border-outline-variant/30">
+<div class="flex justify-between items-end">
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant mb-1 uppercase tracking-widest">Total Stay</p>
+<p class="font-display-lg text-headline-lg text-primary">$4,250.00</p>
+</div>
+<div class="text-right">
+<p class="text-xs text-on-surface-variant italic mb-1">Inclusive of all luxury amenities</p>
+<button class="text-primary-container font-label-md text-label-md hover:underline transition-all">View Breakdown</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Call to Action -->
+<div class="mt-16 w-full flex flex-col items-center gap-6">
+<button class="w-full md:w-auto min-w-[400px] bg-secondary text-white py-6 px-12 rounded-full font-label-md text-label-md uppercase tracking-[0.3em] shadow-xl shadow-secondary/20 hover:scale-[1.02] active:scale-95 transition-all duration-300">
+                Confirm &amp; Proceed to Scan ID
+            </button>
+<button class="text-on-surface-variant font-label-md text-label-md hover:text-primary transition-colors flex items-center gap-2 group">
+<span class="material-symbols-outlined text-lg group-hover:-translate-x-1 transition-transform" data-icon="arrow_back">arrow_back</span>
+                Edit Details
+            </button>
+</div>
+</main>
+<!-- Bottom Navigation Bar (from Shared Components) -->
+<nav class="fixed bottom-0 left-0 w-full z-50 bg-surface/50 dark:bg-surface/30 backdrop-blur-3xl border-t border-outline-variant/30 shadow-[0_-8px_30px_rgb(212,175,55,0.08)] flex justify-center gap-12 items-center px-margin-desktop py-10 rounded-t-full">
+<button class="flex flex-col items-center justify-center text-on-surface-variant/70 px-8 py-4 hover:text-secondary transition-colors">
+<span class="material-symbols-outlined mb-2" data-icon="room_service">room_service</span>
+<span class="font-label-md text-label-md uppercase tracking-widest">Concierge</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant/70 px-8 py-4 hover:text-secondary transition-colors">
+<span class="material-symbols-outlined mb-2" data-icon="support_agent">support_agent</span>
+<span class="font-label-md text-label-md uppercase tracking-widest">Call for Help</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant/70 px-8 py-4 hover:text-secondary transition-colors">
+<span class="material-symbols-outlined mb-2" data-icon="universal_accessibility">settings_accessibility</span>
+<span class="font-label-md text-label-md uppercase tracking-widest">Accessibility</span>
+</button>
+</nav>
+<!-- Ambient Glow Effects -->
+<div class="fixed top-0 left-1/4 w-[600px] h-[600px] bg-primary-container/5 rounded-full blur-[120px] pointer-events-none -z-10"></div>
+<div class="fixed bottom-0 right-1/4 w-[500px] h-[500px] bg-secondary/5 rounded-full blur-[100px] pointer-events-none -z-10"></div>
+<script>
+        // Micro-interactions for buttons
+        document.querySelectorAll('button').forEach(btn => {
+            btn.addEventListener('mousedown', () => {
+                btn.style.transform = 'scale(0.98)';
+            });
+            btn.addEventListener('mouseup', () => {
+                btn.style.transform = 'scale(1)';
+            });
+            btn.addEventListener('mouseleave', () => {
+                btn.style.transform = 'scale(1)';
+            });
+        });
+
+        // Hover effect for the main card to increase backdrop blur slightly
+        const mainCard = document.querySelector('.glass-panel');
+        if (mainCard) {
+            mainCard.addEventListener('mouseenter', () => {
+                mainCard.style.backdropFilter = 'blur(40px)';
+                mainCard.style.webkitBackdropFilter = 'blur(40px)';
+            });
+            mainCard.addEventListener('mouseleave', () => {
+                mainCard.style.backdropFilter = 'blur(30px)';
+                mainCard.style.webkitBackdropFilter = 'blur(30px)';
+            });
+        }
+    </script>
+
+
+<button class="fixed left-4 top-1/2 -translate-y-1/2 z-50 w-12 h-12 rounded-full glass-panel chasing-light-border flex items-center justify-center text-primary shadow-lg hover:scale-110 transition-transform active:scale-95"><span class="material-symbols-outlined">chevron_left</span></button><button class="fixed right-4 top-1/2 -translate-y-1/2 z-50 w-12 h-12 rounded-full glass-panel chasing-light-border flex items-center justify-center text-primary shadow-lg hover:scale-110 transition-transform active:scale-95"><span class="material-symbols-outlined">chevron_right</span></button>
+
+</body></html>

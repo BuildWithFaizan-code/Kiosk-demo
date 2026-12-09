@@ -1,0 +1,268 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Check-In Successful | L'Élite Grand</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&amp;family=Hanken+Grotesk:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-bright": "#fcf9f8",
+                    "error": "#ba1a1a",
+                    "background": "#fcf9f8",
+                    "on-primary-container": "#554300",
+                    "outline-variant": "#d0c5af",
+                    "surface-variant": "#e5e2e1",
+                    "surface-tint": "#735c00",
+                    "on-primary": "#ffffff",
+                    "tertiary-container": "#e1a591",
+                    "surface": "#fcf9f8",
+                    "on-primary-fixed": "#241a00",
+                    "tertiary": "#825342",
+                    "on-tertiary": "#ffffff",
+                    "inverse-on-surface": "#f3f0ef",
+                    "on-primary-fixed-variant": "#574500",
+                    "secondary": "#226b47",
+                    "primary": "#735c00",
+                    "primary-container": "#d4af37",
+                    "secondary-container": "#a9f3c5",
+                    "on-secondary-fixed": "#002111",
+                    "surface-container-highest": "#e5e2e1",
+                    "on-surface-variant": "#4d4635",
+                    "primary-fixed-dim": "#e9c349",
+                    "on-surface": "#1c1b1b",
+                    "surface-container-low": "#f6f3f2",
+                    "on-secondary-fixed-variant": "#005232",
+                    "inverse-primary": "#e9c349",
+                    "error-container": "#ffdad6",
+                    "tertiary-fixed": "#ffdbcf",
+                    "tertiary-fixed-dim": "#f6b8a4",
+                    "outline": "#7f7663",
+                    "on-secondary-container": "#29714d",
+                    "on-tertiary-fixed": "#321206",
+                    "on-secondary": "#ffffff",
+                    "on-error": "#ffffff",
+                    "surface-dim": "#dcd9d9",
+                    "inverse-surface": "#313030",
+                    "secondary-fixed": "#a9f3c5",
+                    "surface-container": "#f0eded",
+                    "on-tertiary-fixed-variant": "#673c2d",
+                    "on-error-container": "#93000a",
+                    "on-tertiary-container": "#653a2b",
+                    "surface-container-lowest": "#ffffff",
+                    "secondary-fixed-dim": "#8ed6aa",
+                    "primary-fixed": "#ffe088",
+                    "on-background": "#1c1b1b",
+                    "surface-container-high": "#eae7e7"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "margin-mobile": "20px",
+                    "gutter": "24px",
+                    "unit": "8px",
+                    "margin-desktop": "64px",
+                    "container-max": "1440px"
+            },
+            "fontFamily": {
+                    "label-md": ["Hanken Grotesk"],
+                    "display-lg": ["Playfair Display"],
+                    "body-md": ["Hanken Grotesk"],
+                    "body-lg": ["Hanken Grotesk"],
+                    "headline-lg-mobile": ["Playfair Display"],
+                    "headline-md": ["Playfair Display"],
+                    "headline-lg": ["Playfair Display"]
+            },
+            "fontSize": {
+                    "label-md": ["14px", {"lineHeight": "1.0", "letterSpacing": "0.1em", "fontWeight": "600"}],
+                    "display-lg": ["64px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "headline-lg-mobile": ["32px", {"lineHeight": "1.2", "fontWeight": "500"}],
+                    "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "500"}],
+                    "headline-lg": ["40px", {"lineHeight": "1.2", "fontWeight": "500"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .chasing-light {
+            position: relative;
+        }
+        .chasing-light::before {
+            content: '';
+            position: absolute;
+            inset: -1px;
+            padding: 1px;
+            border-radius: inherit;
+            background: linear-gradient(45deg, rgba(229,169,149,0.5), transparent, rgba(212,175,55,0.3), transparent);
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
+        }
+
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+        }
+
+        @keyframes subtle-glow {
+            0%, 100% { opacity: 0.6; transform: scale(1); }
+            50% { opacity: 0.8; transform: scale(1.05); }
+        }
+
+        .bg-radial-glow {
+            background: radial-gradient(circle at 50% 50%, rgba(212, 175, 55, 0.08) 0%, transparent 70%);
+        }
+
+        .check-anim {
+            stroke-dasharray: 100;
+            stroke-dashoffset: 100;
+            animation: dash 1s ease-out forwards;
+        }
+
+        @keyframes dash {
+            to { stroke-dashoffset: 0; }
+        }
+    </style>
+</head>
+<body class="bg-surface-bright font-body-md text-on-surface overflow-hidden min-h-screen flex flex-col">
+<!-- Background Atmospheric Elements -->
+<div class="fixed inset-0 bg-radial-glow pointer-events-none"></div>
+<div class="fixed top-[-10%] right-[-10%] w-[500px] h-[500px] bg-tertiary-fixed-dim/10 rounded-full blur-[120px] pointer-events-none"></div>
+<div class="fixed bottom-[-10%] left-[-10%] w-[600px] h-[600px] bg-primary-fixed-dim/5 rounded-full blur-[150px] pointer-events-none"></div>
+<!-- Top Navigation Anchor -->
+<header class="bg-surface/50 backdrop-blur-xl border-b border-outline-variant/30 shadow-sm shadow-primary/5 fixed top-0 left-0 right-0 z-50 flex justify-between items-center px-margin-desktop py-gutter w-full">
+<div class="font-display-lg text-headline-lg text-primary tracking-tighter">L'Élite Grand</div>
+<div class="flex items-center gap-8"><span class="material-symbols-outlined text-primary hover:opacity-80 transition-opacity cursor-pointer">help_outline</span><span class="material-symbols-outlined text-primary hover:opacity-80 transition-opacity cursor-pointer">info</span><span class="material-symbols-outlined text-primary hover:opacity-80 transition-opacity cursor-pointer">home</span></div>
+</header>
+<!-- Main Canvas -->
+<button class="fixed left-8 top-1/2 -translate-y-1/2 z-50 w-12 h-12 rounded-full glass-panel chasing-light flex items-center justify-center text-primary shadow-lg border border-outline-variant/30 active:scale-95 transition-all duration-200"><span class="material-symbols-outlined">chevron_left</span></button><main class="flex-1 flex items-center justify-center pt-24 pb-32">
+<div class="max-w-container-max w-full px-margin-desktop grid grid-cols-12 gap-gutter">
+<!-- Completion Card -->
+<div class="col-span-12 md:col-start-3 md:col-span-8 lg:col-start-4 lg:col-span-6">
+<div class="glass-panel chasing-light rounded-[2rem] p-12 flex flex-col items-center text-center shadow-xl shadow-tertiary/10">
+<!-- Success Visual -->
+<div class="relative w-40 h-40 mb-10 flex items-center justify-center">
+<div class="absolute inset-0 border-2 border-primary-container/30 rounded-full animate-[pulse_4s_infinite]"></div>
+<div class="absolute inset-2 border-[1px] border-primary-container/20 rounded-full"></div>
+<svg class="w-24 h-24 text-primary" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24">
+<path class="check-anim" d="M20 6L9 17l-5-5"></path>
+</svg>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface mb-2">Check-In Successful</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-12">Welcome Home. We have curated your perfect stay.</p>
+<!-- Room Assignment Display -->
+<div class="w-full bg-surface-container-low rounded-2xl p-8 mb-12 relative overflow-hidden">
+<div class="absolute top-0 left-0 w-1 h-full bg-primary-container"></div>
+<div class="uppercase font-label-md text-label-md tracking-widest text-primary mb-2">Assigned Residence</div>
+<div class="font-display-lg text-display-lg text-on-surface tracking-tight">Suite 402</div>
+<div class="flex items-center justify-center gap-2 mt-4 text-on-surface-variant font-label-md text-label-md">
+<span class="material-symbols-outlined text-[18px]">bed</span>
+                            Grand Presidential Suite • Garden View
+                        </div>
+</div>
+<!-- Actions -->
+<div class="flex flex-col sm:flex-row gap-6 w-full max-w-md">
+<button class="flex-1 bg-secondary text-on-secondary font-label-md text-label-md py-5 rounded-full flex items-center justify-center gap-3 active:scale-95 transition-all duration-200 shadow-lg shadow-secondary/20">
+                            Finish
+                            <span class="material-symbols-outlined">chevron_right</span>
+</button>
+<button class="flex-1 bg-transparent border border-outline-variant text-primary font-label-md text-label-md py-5 rounded-full flex items-center justify-center gap-3 hover:bg-primary/5 active:scale-95 transition-all duration-200">
+<span class="material-symbols-outlined">print</span>
+                            Print Receipt
+                        </button>
+</div>
+</div>
+</div>
+<!-- Contextual Information (Bento Style) -->
+<div class="col-span-12 md:col-start-3 md:col-span-8 lg:col-start-4 lg:col-span-6 grid grid-cols-2 gap-6 mt-6">
+<div class="glass-panel rounded-2xl p-6 flex flex-col gap-3 chasing-light">
+<span class="material-symbols-outlined text-primary-container">wifi</span>
+<div>
+<div class="font-label-md text-label-md uppercase tracking-tighter text-on-surface-variant">Guest WiFi</div>
+<div class="font-body-md text-body-md text-on-surface">ELITE_GUEST_402</div>
+</div>
+</div>
+<div class="glass-panel rounded-2xl p-6 flex flex-col gap-3 chasing-light">
+<span class="material-symbols-outlined text-primary-container">key</span>
+<div>
+<div class="font-label-md text-label-md uppercase tracking-tighter text-on-surface-variant">Digital Key</div>
+<div class="font-body-md text-body-md text-on-surface">Active on mobile</div>
+</div>
+</div>
+</div>
+</div>
+</main><button class="fixed right-8 top-1/2 -translate-y-1/2 z-50 w-12 h-12 rounded-full glass-panel chasing-light flex items-center justify-center text-primary shadow-lg border border-outline-variant/30 active:scale-95 transition-all duration-200"><span class="material-symbols-outlined">chevron_right</span></button>
+<!-- Bottom Navigation Component -->
+<nav class="fixed bottom-8 left-1/2 -translate-x-1/2 w-[90%] md:w-auto z-50">
+<div class="glass-panel rounded-full p-2 border border-tertiary-container/20 shadow-xl shadow-tertiary/10 flex items-center justify-around md:justify-center gap-4">
+<div class="flex items-center gap-2 text-on-surface-variant px-6 py-3 hover:bg-white/20 transition-colors cursor-pointer rounded-full active:scale-95 duration-200">
+<span class="material-symbols-outlined">room_service</span>
+<span class="font-label-md text-label-md uppercase tracking-widest hidden sm:inline">Concierge</span>
+</div>
+<div class="flex items-center gap-2 bg-secondary text-on-secondary rounded-full px-8 py-3 active:scale-95 transition-transform duration-200 shadow-md">
+<span class="material-symbols-outlined" data-weight="fill">help_center</span>
+<span class="font-label-md text-label-md uppercase tracking-widest">Assistance</span>
+</div>
+<div class="flex items-center gap-2 text-on-surface-variant px-6 py-3 hover:bg-white/20 transition-colors cursor-pointer rounded-full active:scale-95 duration-200">
+<span class="material-symbols-outlined">emergency</span>
+<span class="font-label-md text-label-md uppercase tracking-widest hidden sm:inline">Emergency</span>
+</div>
+</div>
+</nav>
+<!-- Visual Details: Ambient Images for Luxury Depth -->
+<div class="fixed top-1/2 left-8 -translate-y-1/2 hidden xl:block w-48 h-80 rounded-full overflow-hidden glass-panel p-1 chasing-light opacity-60 hover:opacity-100 transition-opacity duration-500">
+<div class="w-full h-full rounded-full bg-cover bg-center" data-alt="A macro close-up of a high-luxury hotel lobby featuring soft golden lighting reflected on polished marble and champagne-toned metallic surfaces. The atmosphere is serene and prestigious, with a warm, pearlescent color palette and a soft bokeh effect in the background to emphasize an airy, ethereal hospitality experience." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuD_kDdewWnv-W8ZEm7VYGiG1DvI_F3n6O_mbWGf5EFgAZtsoceokY1aWFzvCEMvkQa3bxxrktq6iaZQvfenwccixQ3a7594IJpXRFEmGFfE6IbzQACRMaf4EPp5h-ucuJLnl1mCkqu5dS9QqJLKgLwBpbNU3VKHp6T1EY3npzurTSHTaMZhYv_SVBB0hiPj9S0-8SsZuvhrnCovbnhgjJeFO01F49v-rA3Zp-o2M8BLymkEmFCJgSSyoJ5r_ZdliwxxMeradRflHGZv')"></div>
+</div>
+<div class="fixed top-1/2 right-8 -translate-y-1/2 hidden xl:block w-48 h-80 rounded-full overflow-hidden glass-panel p-1 chasing-light opacity-60 hover:opacity-100 transition-opacity duration-500">
+<div class="w-full h-full rounded-full bg-cover bg-center" data-alt="A view of an ultra-modern, minimalist luxury suite balcony overlooking a lush, emerald green garden at sunset. The lighting is soft and golden, illuminating elegant champagne-colored textures and clean Alabaster architecture. The image feels weightless and prestigious, capturing the essence of an exclusive 'Welcome Home' experience." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAKN2q9dBOZWnSu_r6hxzv6lZjJ3RZMOdxByJeHcSwgm4rSE8plJljgz2-kG8R1KuwUr7QDyeqAhUideeYZMwdb1Rr0Q9-QiKuhoSbICgSvBjmbFTahmQeQrD5Jip2W-sla_kKMRey1Vu8KuEEpqa96p1WG9bVzUnSdcVYHhY9_e6cNE4SB784jmqv2lUbHvcMRKv4szOAY0hx5YEDTQcVFin0iq7ZuPPopLpWoSb0Gt1xBoP5aUS9bIKeRb_MltdIgeDGiL2idzBu1')"></div>
+</div>
+<script>
+        // Micro-interactions for button ripple effects
+        document.querySelectorAll('button').forEach(button => {
+            button.addEventListener('mousedown', function(e) {
+                const x = e.clientX - e.target.offsetLeft;
+                const y = e.clientY - e.target.offsetTop;
+                
+                const ripple = document.createElement('span');
+                ripple.style.left = `${x}px`;
+                ripple.style.top = `${y}px`;
+                ripple.classList.add('absolute', 'w-1', 'h-1', 'bg-white/20', 'rounded-full', 'animate-[ping_0.6s_ease-out]');
+                
+                this.classList.add('relative', 'overflow-hidden');
+                this.appendChild(ripple);
+                
+                setTimeout(() => ripple.remove(), 600);
+            });
+        });
+
+        // Interactive "Chasing Light" border intensity on hover
+        document.querySelectorAll('.glass-panel').forEach(panel => {
+            panel.addEventListener('mouseenter', () => {
+                panel.style.backdropFilter = 'blur(40px)';
+                panel.style.transition = 'backdrop-filter 0.5s ease-out';
+            });
+            panel.addEventListener('mouseleave', () => {
+                panel.style.backdropFilter = 'blur(30px)';
+            });
+        });
+    </script>
+
+
+
+
+</body></html>

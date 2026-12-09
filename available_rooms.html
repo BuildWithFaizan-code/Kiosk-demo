@@ -1,0 +1,321 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>L'Élite Grand | Select Your Sanctuary</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&amp;family=Hanken+Grotesk:wght@300;400;600&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@100..900&amp;family=Playfair+Display:wght@100..900&amp;display=swap" rel="stylesheet">
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-panel {
+            background: rgba(252, 249, 248, 0.5);
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            border: 0.5px solid transparent;
+            border-image: linear-gradient(to bottom right, #E5A995, transparent) 1;
+        }
+        .chasing-light-border {
+            position: relative;
+        }
+        .chasing-light-border::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border: 1px solid transparent;
+            background: linear-gradient(135deg, rgba(229, 169, 149, 0.4) 0%, transparent 50%, rgba(212, 175, 55, 0.2) 100%) border-box;
+            -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+            mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: destination-out;
+            mask-composite: exclude;
+            pointer-events: none;
+        }
+        body {
+            background-color: #f9f7f2;
+            background-image: radial-gradient(circle at 50% 50%, rgba(212, 175, 55, 0.05) 0%, transparent 70%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-dim": "#dcd9d9",
+                        "surface-container-highest": "#e5e2e1",
+                        "on-secondary-fixed": "#002111",
+                        "on-background": "#1c1b1b",
+                        "surface-container-high": "#eae7e7",
+                        "on-primary-fixed": "#241a00",
+                        "surface": "#fcf9f8",
+                        "primary-container": "#d4af37",
+                        "outline": "#7f7663",
+                        "on-tertiary": "#ffffff",
+                        "inverse-on-surface": "#f3f0ef",
+                        "on-error-container": "#93000a",
+                        "error-container": "#ffdad6",
+                        "tertiary": "#825342",
+                        "surface-variant": "#e5e2e1",
+                        "on-tertiary-container": "#653a2b",
+                        "secondary-fixed": "#a9f3c5",
+                        "on-tertiary-fixed-variant": "#673c2d",
+                        "on-tertiary-fixed": "#321206",
+                        "secondary-fixed-dim": "#8ed6aa",
+                        "primary-fixed-dim": "#e9c349",
+                        "outline-variant": "#d0c5af",
+                        "on-secondary": "#ffffff",
+                        "surface-container": "#f0eded",
+                        "on-primary-container": "#554300",
+                        "tertiary-fixed": "#ffdbcf",
+                        "on-primary": "#ffffff",
+                        "inverse-primary": "#e9c349",
+                        "on-secondary-container": "#29714d",
+                        "background": "#fcf9f8",
+                        "surface-bright": "#fcf9f8",
+                        "primary": "#735c00",
+                        "on-primary-fixed-variant": "#574500",
+                        "on-error": "#ffffff",
+                        "primary-fixed": "#ffe088",
+                        "on-surface": "#1c1b1b",
+                        "tertiary-container": "#e1a591",
+                        "surface-container-lowest": "#ffffff",
+                        "on-secondary-fixed-variant": "#005232",
+                        "error": "#ba1a1a",
+                        "secondary-container": "#a9f3c5",
+                        "on-surface-variant": "#4d4635",
+                        "inverse-surface": "#313030",
+                        "tertiary-fixed-dim": "#f6b8a4",
+                        "surface-container-low": "#f6f3f2",
+                        "secondary": "#226b47",
+                        "surface-tint": "#735c00"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "unit": "8px",
+                        "container-max": "1440px",
+                        "gutter": "24px",
+                        "margin-mobile": "20px",
+                        "margin-desktop": "64px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Playfair Display"],
+                        "body-lg": ["Hanken Grotesk"],
+                        "display-lg": ["Playfair Display"],
+                        "headline-lg-mobile": ["Playfair Display"],
+                        "body-md": ["Hanken Grotesk"],
+                        "headline-md": ["Playfair Display"],
+                        "label-md": ["Hanken Grotesk"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["40px", {"lineHeight": "1.2", "fontWeight": "500"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "display-lg": ["64px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                        "headline-lg-mobile": ["32px", {"lineHeight": "1.2", "fontWeight": "500"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "500"}],
+                        "label-md": ["14px", {"lineHeight": "1.0", "letterSpacing": "0.1em", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+<body class="font-body-md text-on-surface">
+<!-- Background Shader Animation -->
+
+<!-- Top Navigation Bar (Shared Component Logic) -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-16 h-20 bg-surface/30 backdrop-blur-[30px] border-b border-gradient-to-r from-[#E5E4E2] to-[#F7E7CE]">
+<div class="font-display-lg text-headline-lg text-on-surface uppercase tracking-widest">L'Élite Grand</div>
+<div class="flex items-center gap-8"><span class="material-symbols-outlined text-primary cursor-pointer hover:opacity-80 transition-opacity">home</span><span class="material-symbols-outlined text-primary cursor-pointer hover:opacity-80 transition-opacity">help_outline</span><span class="material-symbols-outlined text-primary cursor-pointer hover:opacity-80 transition-opacity">info</span><div class="w-10 h-10 rounded-full border border-outline-variant flex items-center justify-center"><span class="material-symbols-outlined text-on-surface-variant">person</span></div></div>
+</header>
+<!-- Main Content Canvas -->
+<main class="pt-32 pb-40 px-16 max-w-[1200px] mx-auto min-h-screen flex flex-col items-center">
+<!-- Step Indicator & Header -->
+<div class="text-center mb-16 space-y-4">
+<div class="inline-block px-4 py-1 rounded-full bg-tertiary-fixed/30 border border-outline-variant/30">
+<span class="font-label-md text-label-md text-tertiary uppercase tracking-[0.2em]">Step 4 of 5: Available Sanctuary</span>
+</div>
+<h1 class="font-display-lg text-display-lg text-on-surface">Refined Selections</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto">Please select the residence that best mirrors your desired experience at L'Élite Grand.</p>
+</div>
+<!-- Room Selection Table -->
+<div class="w-full glass-panel chasing-light-border rounded-xl overflow-hidden shadow-2xl">
+<table class="w-full border-collapse">
+<thead>
+<tr class="bg-surface-container-low/50">
+<th class="px-8 py-6 text-left font-label-md text-label-md text-on-surface-variant uppercase tracking-widest border-b border-outline-variant/20">Room Type</th>
+<th class="px-8 py-6 text-left font-label-md text-label-md text-on-surface-variant uppercase tracking-widest border-b border-outline-variant/20">Floor</th>
+<th class="px-8 py-6 text-left font-label-md text-label-md text-on-surface-variant uppercase tracking-widest border-b border-outline-variant/20">View</th>
+<th class="px-8 py-6 text-left font-label-md text-label-md text-on-surface-variant uppercase tracking-widest border-b border-outline-variant/20">Rate / Night</th>
+<th class="px-8 py-6 text-right font-label-md text-label-md text-on-surface-variant uppercase tracking-widest border-b border-outline-variant/20">Action</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/10">
+<!-- Row 1: Executive Suite -->
+<tr class="group hover:bg-white/40 transition-all duration-500">
+<td class="px-8 py-10">
+<div class="flex items-center gap-6">
+<div class="w-24 h-16 rounded-lg overflow-hidden flex-shrink-0 chasing-light-border">
+<img class="w-full h-full object-cover" data-alt="A luxurious hotel suite with floor-to-ceiling windows showing a bright city skyline, featuring pearlescent white linens and champagne-colored velvet accents. The lighting is soft and golden, emphasizing the high-end materials and spacious layout. The aesthetic is clean, minimalist, and elite, fitting a premium hospitality brand." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB4KSEZlAYNbea94wlsr7QpEfw8lvR0t5OJQFVcs7UAycN14-aMRHdlo9FD7SJubM2M5z-huSJ-YnF2RI9rM3qzWfO_nOZ2Tgl2wyoEIg0qaNJB7lUOxQ0EUFlDDY03WgSm9wNXdr1BLFAC27EXcGlAymg10z5mZ8XCqMsS7fFXzTG4--CWPg7W_2R2cWWjQBxNTSYSFbcSFiA1KaQtQ93wy_xxiQYiEhnBQbUGW_JyZL4aS5yrR4T6iN9fqKEOPS6cEpPEpPtxlZ5p">
+</div>
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface">Executive Sanctuary</h3>
+<p class="font-body-md text-on-surface-variant/70 italic">750 sq.ft | King Bed</p>
+</div>
+</div>
+</td>
+<td class="px-8 py-10">
+<span class="font-body-lg text-on-surface">42nd Floor</span>
+</td>
+<td class="px-8 py-10">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-container">location_city</span>
+<span class="font-body-lg text-on-surface">Ocean &amp; Skyline</span>
+</div>
+</td>
+<td class="px-8 py-10">
+<div class="flex flex-col">
+<span class="font-headline-md text-headline-md text-primary">$1,250</span>
+<span class="font-label-md text-on-surface-variant/60">USD / NIGHT</span>
+</div>
+</td>
+<td class="px-8 py-10 text-right">
+<button class="px-8 py-4 bg-secondary text-on-secondary rounded-full font-label-md text-label-md uppercase tracking-widest shadow-lg hover:shadow-secondary/20 hover:scale-105 active:scale-95 transition-all duration-300">
+                                Confirm
+                            </button>
+</td>
+</tr>
+<!-- Row 2: Premium Room -->
+<tr class="group hover:bg-white/40 transition-all duration-500">
+<td class="px-8 py-10">
+<div class="flex items-center gap-6">
+<div class="w-24 h-16 rounded-lg overflow-hidden flex-shrink-0 chasing-light-border">
+<img class="w-full h-full object-cover" data-alt="A premium hotel room featuring large windows looking onto a lush green garden. The room is decorated with minimalist wood furniture, rose gold lamps, and champagne-tinted fabrics. The lighting is ethereal and bright, creating a sense of weightlessness and high-end luxury. The overall color palette is alabaster and warm gold." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCLo203q2TPeU3VlnH01dF6Se7zPOgcJmAR8dU7ZyVZbP64BDlkzOx_OAkjHngI7e22zHbhSoMOdyp8XRGZVZ8E-LbNGc-sksHQuswaRqWX13nEY0xaiyjFSTXNubFK30RCcHPmI10b0-hPpdzZMabr2VnIbT1GeHbl5b8yBV0c4FajShRcuTd2kL6ZI9O0ibGYd3oI3S80csmwxdzohw17CoitkG1x7YTcxU0ZOJsaY5NAhO99a_UCUtMF3X6Lyfgc3-NuK_NSqqbv">
+</div>
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface">Premium Horizon</h3>
+<p class="font-body-md text-on-surface-variant/70 italic">520 sq.ft | King Bed</p>
+</div>
+</div>
+</td>
+<td class="px-8 py-10">
+<span class="font-body-lg text-on-surface">28th Floor</span>
+</td>
+<td class="px-8 py-10">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-container">park</span>
+<span class="font-body-lg text-on-surface">Royal Gardens</span>
+</div>
+</td>
+<td class="px-8 py-10">
+<div class="flex flex-col">
+<span class="font-headline-md text-headline-md text-primary">$850</span>
+<span class="font-label-md text-on-surface-variant/60">USD / NIGHT</span>
+</div>
+</td>
+<td class="px-8 py-10 text-right">
+<button class="px-8 py-4 bg-secondary text-on-secondary rounded-full font-label-md text-label-md uppercase tracking-widest shadow-lg hover:shadow-secondary/20 hover:scale-105 active:scale-95 transition-all duration-300">
+                                Confirm
+                            </button>
+</td>
+</tr>
+<!-- Row 3: Deluxe Room -->
+<tr class="group hover:bg-white/40 transition-all duration-500">
+<td class="px-8 py-10">
+<div class="flex items-center gap-6">
+<div class="w-24 h-16 rounded-lg overflow-hidden flex-shrink-0 chasing-light-border">
+<img class="w-full h-full object-cover" data-alt="A deluxe hotel room with modern minimalist design, featuring a large bed with crisp white linens and a silk champagne throw. The room is filled with soft natural light coming from a large window. Delicate rose gold accents decorate the walls. The scene feels peaceful, elite, and perfectly curated for a high-jewelry hospitality aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB_X0E02XV6Rl7gOPJPYfqjuynDJCl5A-4J58Tk1AN_6IcZEtBkad35DvS35fghWRB2WfrX5rDEraICVE8vETh_pjWZzv9UFDDAsYi1mxNCM-xT7V1Y9ndWATV3Te8Zy3U9vpRBUTSXlIQN2tSXoj26w8-V7IPLngKeBA03D0Dt8lsYrTBRTGLGRKpGe7_0YcDfKknkQ-Tq8BMXJN26LKNQDqGvfvr9YomEGYKoVj6SUjqesz_xD3hHECCdDOUbSA1Ap9Q8sVbD4KHP">
+</div>
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface">Deluxe Serenity</h3>
+<p class="font-body-md text-on-surface-variant/70 italic">450 sq.ft | Queen Bed</p>
+</div>
+</div>
+</td>
+<td class="px-8 py-10">
+<span class="font-body-lg text-on-surface">15th Floor</span>
+</td>
+<td class="px-8 py-10">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-container">apartment</span>
+<span class="font-body-lg text-on-surface">Inner Courtyard</span>
+</div>
+</td>
+<td class="px-8 py-10">
+<div class="flex flex-col">
+<span class="font-headline-md text-headline-md text-primary">$620</span>
+<span class="font-label-md text-on-surface-variant/60">USD / NIGHT</span>
+</div>
+</td>
+<td class="px-8 py-10 text-right">
+<button class="px-8 py-4 bg-secondary text-on-secondary rounded-full font-label-md text-label-md uppercase tracking-widest shadow-lg hover:shadow-secondary/20 hover:scale-105 active:scale-95 transition-all duration-300">
+                                Confirm
+                            </button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination / Status Footer -->
+<div class="mt-12 flex justify-between items-center w-full px-4">
+<button class="flex items-center gap-2 text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">arrow_back</span>
+<span class="font-label-md text-label-md uppercase tracking-widest">Back to Dates</span>
+</button>
+<div class="flex gap-2">
+<div class="w-2 h-2 rounded-full bg-primary"></div>
+<div class="w-2 h-2 rounded-full bg-primary"></div>
+<div class="w-2 h-2 rounded-full bg-primary"></div>
+<div class="w-6 h-2 rounded-full bg-primary"></div>
+<div class="w-2 h-2 rounded-full bg-outline-variant"></div>
+</div>
+<div class="text-on-surface-variant font-body-md">
+                Displaying 3 of 12 available sanctuaries
+            </div>
+</div>
+</main>
+<!-- Bottom Navigation Bar (Shared Component Logic) -->
+<!-- Suppressed due to focused transactional journey -->
+<!-- Interactive micro-interactions script -->
+<script>
+        document.querySelectorAll('button').forEach(button => {
+            button.addEventListener('mouseenter', () => {
+                // Subtle haptic feel on hover for high-end kiosk
+            });
+        });
+
+        // Background parallax effect
+        window.addEventListener('mousemove', (e) => {
+            const x = e.clientX / window.innerWidth;
+            const y = e.clientY / window.innerHeight;
+            document.body.style.backgroundPosition = `${x * 20}px ${y * 20}px`;
+        });
+
+        // Confirm button logic
+        document.querySelectorAll('button').forEach(btn => {
+            if(btn.textContent.trim() === 'Confirm') {
+                btn.onclick = () => {
+                    btn.classList.remove('bg-secondary');
+                    btn.classList.add('bg-primary');
+                    btn.innerHTML = '<span class="material-symbols-outlined mr-2">check_circle</span> Selected';
+                    setTimeout(() => {
+                        alert("Sanctuary Confirmed. Proceeding to Final Details.");
+                    }, 500);
+                }
+            }
+        });
+    </script>
+
+
+<button class="fixed left-4 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full glass-panel chasing-light-border flex items-center justify-center text-primary shadow-lg hover:scale-110 transition-all z-50"><span class="material-symbols-outlined">chevron_left</span></button><button class="fixed right-4 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full glass-panel chasing-light-border flex items-center justify-center text-primary shadow-lg hover:scale-110 transition-all z-50"><span class="material-symbols-outlined">chevron_right</span></button>
+
+</body></html>

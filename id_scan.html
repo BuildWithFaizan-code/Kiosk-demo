@@ -1,0 +1,327 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Identity Verification | L'Élite Grand</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&amp;family=Hanken+Grotesk:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                "error-container": "#ffdad6",
+                "surface-container-lowest": "#ffffff",
+                "on-primary-fixed": "#241a00",
+                "tertiary": "#825342",
+                "outline": "#7f7663",
+                "tertiary-fixed-dim": "#f6b8a4",
+                "on-secondary-fixed": "#002111",
+                "surface-container": "#f0eded",
+                "surface-tint": "#735c00",
+                "primary": "#735c00",
+                "surface-dim": "#dcd9d9",
+                "on-primary-container": "#554300",
+                "on-secondary-container": "#29714d",
+                "secondary-fixed-dim": "#8ed6aa",
+                "error": "#ba1a1a",
+                "inverse-primary": "#e9c349",
+                "on-error-container": "#93000a",
+                "primary-fixed-dim": "#e9c349",
+                "surface-bright": "#fcf9f8",
+                "outline-variant": "#d0c5af",
+                "on-secondary": "#ffffff",
+                "surface-container-highest": "#e5e2e1",
+                "surface-container-high": "#eae7e7",
+                "secondary-container": "#a9f3c5",
+                "on-primary": "#ffffff",
+                "tertiary-fixed": "#ffdbcf",
+                "on-background": "#1c1b1b",
+                "inverse-surface": "#313030",
+                "inverse-on-surface": "#f3f0ef",
+                "on-tertiary-fixed-variant": "#673c2d",
+                "surface-container-low": "#f6f3f2",
+                "primary-container": "#d4af37",
+                "on-error": "#ffffff",
+                "on-secondary-fixed-variant": "#005232",
+                "tertiary-container": "#e1a591",
+                "on-primary-fixed-variant": "#574500",
+                "secondary": "#226b47",
+                "surface": "#fcf9f8",
+                "on-tertiary-container": "#653a2b",
+                "surface-variant": "#e5e2e1",
+                "on-tertiary": "#ffffff",
+                "on-surface": "#1c1b1b",
+                "background": "#fcf9f8",
+                "primary-fixed": "#ffe088",
+                "on-surface-variant": "#4d4635",
+                "secondary-fixed": "#a9f3c5",
+                "on-tertiary-fixed": "#321206"
+            },
+            "borderRadius": {
+                "DEFAULT": "0.125rem",
+                "lg": "0.25rem",
+                "xl": "0.5rem",
+                "full": "0.75rem"
+            },
+            "spacing": {
+                "margin-mobile": "20px",
+                "container-max": "1440px",
+                "gutter": "24px",
+                "margin-desktop": "64px",
+                "unit": "8px"
+            },
+            "fontFamily": {
+                "display-lg": ["Playfair Display"],
+                "headline-lg": ["Playfair Display"],
+                "label-md": ["Hanken Grotesk"],
+                "headline-lg-mobile": ["Playfair Display"],
+                "headline-md": ["Playfair Display"],
+                "body-md": ["Hanken Grotesk"],
+                "body-lg": ["Hanken Grotesk"]
+            },
+            "fontSize": {
+                "display-lg": ["64px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                "headline-lg": ["40px", {"lineHeight": "1.2", "fontWeight": "500"}],
+                "label-md": ["14px", {"lineHeight": "1.0", "letterSpacing": "0.1em", "fontWeight": "600"}],
+                "headline-lg-mobile": ["32px", {"lineHeight": "1.2", "fontWeight": "500"}],
+                "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "500"}],
+                "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #fcf9f8;
+            color: #1c1b1b;
+            font-family: 'Hanken Grotesk', sans-serif;
+            overflow-x: hidden;
+        }
+
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.45);
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            border: 1px solid transparent;
+            border-image: linear-gradient(to bottom right, #E5A995, transparent) 1;
+        }
+
+        .chasing-light-border {
+            position: relative;
+        }
+        
+        .chasing-light-border::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            padding: 1px;
+            border-radius: inherit;
+            background: linear-gradient(135deg, rgba(229,169,149,0.8), rgba(229,169,149,0), rgba(212,175,55,0.4));
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
+        }
+
+        .scan-line {
+            height: 2px;
+            width: 100%;
+            background: linear-gradient(90deg, transparent, #226b47, transparent);
+            position: absolute;
+            top: 0;
+            animation: scan 3s infinite linear;
+            box-shadow: 0 0 15px #226b47;
+        }
+
+        @keyframes scan {
+            0% { top: 0%; opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { top: 100%; opacity: 0; }
+        }
+
+        .floating-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            z-index: -1;
+            opacity: 0.15;
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col items-center">
+<!-- Atmospheric Background Elements -->
+<div class="fixed inset-0 pointer-events-none overflow-hidden">
+<div class="floating-orb bg-primary-container w-[600px] h-[600px] -top-48 -left-48"></div>
+<div class="floating-orb bg-secondary-container w-[500px] h-[500px] bottom-0 -right-24"></div>
+</div>
+<!-- Top Navigation Bar (Shared Component Strategy) -->
+<header class="bg-surface/50 backdrop-blur-xl border-b border-outline-variant/30 shadow-sm shadow-primary/5 flex justify-between items-center px-margin-desktop py-gutter w-full fixed top-0 z-50 transition-all duration-300 ease-out">
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-primary hover:opacity-80 transition-opacity" data-icon="arrow_back">arrow_back</button>
+<h1 class="font-display-lg text-headline-lg text-primary tracking-tighter">L'Élite Grand</h1>
+</div>
+<div class="hidden md:flex items-center gap-8"><span class="material-symbols-outlined text-primary hover:opacity-80 transition-opacity cursor-pointer" data-icon="home">home</span><span class="material-symbols-outlined text-primary hover:opacity-80 transition-opacity cursor-pointer" data-icon="help_outline">help_outline</span><span class="material-symbols-outlined text-primary hover:opacity-80 transition-opacity cursor-pointer" data-icon="info">info</span></div>
+
+</header>
+<!-- Main Content Canvas -->
+<main class="mt-32 w-full max-w-screen-xl px-margin-mobile md:px-margin-desktop flex flex-col items-center">
+<!-- Progress Indicator -->
+<div class="w-full max-w-md mb-12">
+<div class="flex justify-between items-center mb-4">
+<span class="font-label-md text-label-md text-primary uppercase tracking-widest">Step 2 of 5</span>
+<span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-widest">Identity Verification</span>
+</div>
+<div class="h-1 w-full bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-primary transition-all duration-700 ease-in-out" style="width: 40%"></div>
+</div>
+</div>
+<!-- Task Focus: ID Scanning Portal -->
+<div class="w-full grid grid-cols-1 lg:grid-cols-12 gap-gutter items-start">
+<!-- Instructions Column (Bento Style) -->
+<div class="lg:col-span-4 space-y-6">
+<div class="glass-panel chasing-light-border p-10 rounded-xl space-y-4">
+<h2 class="font-headline-md text-headline-md text-on-surface">Passport Scan</h2>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+                        To ensure the security and exclusivity of your stay, please present your valid passport to the camera. Ensure the photo page is clearly visible and within the frame.
+                    </p>
+<ul class="space-y-3 pt-4">
+<li class="flex items-center gap-3 text-body-md text-on-secondary-fixed-variant">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+                            Avoid glare and reflections
+                        </li>
+<li class="flex items-center gap-3 text-body-md text-on-secondary-fixed-variant">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+                            Keep edges within boundaries
+                        </li>
+</ul>
+</div>
+<div class="glass-panel chasing-light-border p-8 rounded-xl flex items-center gap-6">
+<div class="w-16 h-16 bg-primary-container/20 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-3xl" data-icon="lock">lock</span>
+</div>
+<div>
+<h4 class="font-label-md text-label-md text-on-surface uppercase tracking-widest">Encrypted Upload</h4>
+<p class="font-body-md text-body-md text-on-surface-variant text-sm">AES-256 standard security</p>
+</div>
+</div>
+</div>
+<!-- Viewport Column -->
+<div class="lg:col-span-8">
+<div class="relative glass-panel chasing-light-border rounded-xl overflow-hidden aspect-video group">
+<!-- Background Visual (Camera Feed Placeholder) -->
+<div class="absolute inset-0 bg-surface-dim">
+<div class="w-full h-full bg-cover bg-center opacity-60" data-alt="A blurred, high-end hotel lobby background with warm champagne lighting and soft focus, creating a prestigious and airy atmosphere for a digital check-in interface." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBk2TTEs0F0i_0VOo-ty3rnk8wNloMvNHFC9kSIdxSaNnovsclt03qLd0vUIO9juZpLFjXl5zJGfRQhUjwpLLltDR4e0adXh2EL5beO-EkQNhSMKIhZxuXNlbZXsvso4UV2Gvhlf4qMXwFS62osMpVyHIjIjEmi4swnOy0-2Jh2u3nbFD5_CrC8qXStF8v7ODwLo-iZpa6lV7JyMyxvieGjwmseOGkUmu2MvwsLX3e5Fbujw2MJhPAvkQCh6qaN6Lui5xx41RcbcxEA')"></div>
+</div>
+<!-- Scan UI Overlays -->
+<div class="absolute inset-0 flex items-center justify-center p-12">
+<!-- Scanning Target Frame -->
+<div class="relative w-full h-full max-w-2xl border-2 border-primary-container/30 rounded-xl overflow-hidden">
+<!-- Corner Accents (Emerald/Gold) -->
+<div class="absolute top-0 left-0 w-12 h-12 border-t-4 border-l-4 border-primary rounded-tl-lg"></div>
+<div class="absolute top-0 right-0 w-12 h-12 border-t-4 border-r-4 border-primary rounded-tr-lg"></div>
+<div class="absolute bottom-0 left-0 w-12 h-12 border-b-4 border-l-4 border-secondary rounded-bl-lg"></div>
+<div class="absolute bottom-0 right-0 w-12 h-12 border-b-4 border-r-4 border-secondary rounded-br-lg"></div>
+<!-- Animated Scan Line -->
+<div class="scan-line"></div>
+<!-- Infographic Overlay -->
+<div class="absolute inset-0 flex flex-col items-center justify-center opacity-40 pointer-events-none">
+<div class="w-64 h-48 border-2 border-dashed border-primary/50 rounded-lg flex flex-col items-center justify-center gap-4 bg-white/10 backdrop-blur-sm">
+<span class="material-symbols-outlined text-6xl text-primary" data-icon="account_box">account_box</span>
+<span class="font-label-md text-xs uppercase tracking-[0.2em] text-primary">Align Passport Here</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Interaction Controls -->
+<div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex items-center gap-6">
+<button class="w-16 h-16 rounded-full bg-white/20 backdrop-blur-md border border-white/30 flex items-center justify-center text-on-surface hover:bg-white/40 transition-all active:scale-95 shadow-lg">
+<span class="material-symbols-outlined" data-icon="flash_on">flash_on</span>
+</button>
+<button class="px-10 py-5 bg-secondary text-on-secondary rounded-full font-label-md text-label-md uppercase tracking-widest shadow-xl shadow-secondary/20 hover:scale-105 active:scale-95 transition-all">
+                            Capture Document
+                        </button>
+<button class="w-16 h-16 rounded-full bg-white/20 backdrop-blur-md border border-white/30 flex items-center justify-center text-on-surface hover:bg-white/40 transition-all active:scale-95 shadow-lg">
+<span class="material-symbols-outlined" data-icon="flip_camera_ios">flip_camera_ios</span>
+</button>
+</div>
+<!-- Status Tag -->
+<div class="absolute top-8 right-8">
+<div class="px-4 py-2 bg-secondary/10 backdrop-blur-md border border-secondary/20 rounded-full flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-secondary animate-pulse"></div>
+<span class="font-label-md text-[10px] uppercase tracking-widest text-secondary">Camera Active</span>
+</div>
+</div>
+</div>
+<!-- Footer Action -->
+<div class="mt-8 flex justify-between items-center w-full">
+<button class="font-label-md text-label-md text-on-surface-variant uppercase tracking-widest hover:text-primary transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">help</span>
+                        Manual Entry instead
+                    </button>
+<div class="flex items-center gap-4">
+<div class="text-right">
+<p class="font-label-md text-[10px] text-on-surface-variant uppercase tracking-tighter">Current Verification</p>
+<p class="font-body-md text-sm text-primary font-medium">Passport: Not Started</p>
+</div>
+<div class="w-12 h-12 rounded-full border border-outline-variant flex items-center justify-center">
+<span class="material-symbols-outlined text-outline" data-icon="hourglass_empty">hourglass_empty</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Nav Shell (Suppressed on Task Screens but included for "Portal" Context) -->
+<nav class="fixed bottom-8 left-1/2 -translate-x-1/2 z-50 flex justify-around items-center p-2 bg-white/40 backdrop-blur-2xl border border-tertiary-container/20 rounded-full w-[90%] md:w-[400px] shadow-xl shadow-tertiary/10">
+<a class="flex items-center gap-2 text-on-surface-variant px-6 py-3 hover:bg-white/20 transition-colors rounded-full active:scale-95 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="room_service">room_service</span>
+<span class="font-label-md text-label-md uppercase tracking-widest hidden sm:block">Concierge</span>
+</a>
+<a class="flex items-center gap-2 bg-secondary text-on-secondary rounded-full px-6 py-3 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="help_center" style="font-variation-settings: 'FILL' 1;">help_center</span>
+<span class="font-label-md text-label-md uppercase tracking-widest hidden sm:block">Assistance</span>
+</a>
+<a class="flex items-center gap-2 text-on-surface-variant px-6 py-3 hover:bg-white/20 transition-colors rounded-full active:scale-95 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="emergency">emergency</span>
+<span class="font-label-md text-label-md uppercase tracking-widest hidden sm:block">SOS</span>
+</a>
+</nav>
+<script>
+        // Micro-interaction for hover effects on glass panels
+        document.querySelectorAll('.glass-panel').forEach(panel => {
+            panel.addEventListener('mouseenter', () => {
+                panel.style.backdropFilter = 'blur(45px)';
+                panel.style.borderColor = 'rgba(229,169,149,0.8)';
+            });
+            panel.addEventListener('mouseleave', () => {
+                panel.style.backdropFilter = 'blur(30px)';
+                panel.style.borderColor = 'transparent';
+            });
+        });
+
+        // Simple button active state visual
+        document.querySelectorAll('button').forEach(btn => {
+            btn.addEventListener('mousedown', () => {
+                btn.style.transform = 'scale(0.98)';
+            });
+            btn.addEventListener('mouseup', () => {
+                btn.style.transform = 'scale(1)';
+            });
+        });
+    </script>
+
+
+<button class="fixed left-8 top-1/2 -translate-y-1/2 w-16 h-16 rounded-full glass-panel chasing-light-border flex items-center justify-center text-primary shadow-xl z-50 hover:scale-110 transition-transform active:scale-95"><span class="material-symbols-outlined text-3xl">chevron_left</span></button><button class="fixed right-8 top-1/2 -translate-y-1/2 w-16 h-16 rounded-full glass-panel chasing-light-border flex items-center justify-center text-primary shadow-xl z-50 hover:scale-110 transition-transform active:scale-95"><span class="material-symbols-outlined text-3xl">chevron_right</span></button>
+
+</body></html>

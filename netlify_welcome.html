@@ -1,0 +1,305 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>L'Élite Grand | Welcome Hub</title>
+<!-- Google Fonts: Playfair Display & Hanken Grotesk -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&amp;family=Hanken+Grotesk:ital,wght@0,100..900;1,100..900&amp;display=swap" rel="stylesheet">
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "error-container": "#ffdad6",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary-fixed": "#241a00",
+                        "tertiary": "#825342",
+                        "outline": "#7f7663",
+                        "tertiary-fixed-dim": "#f6b8a4",
+                        "on-secondary-fixed": "#002111",
+                        "surface-container": "#f0eded",
+                        "surface-tint": "#735c00",
+                        "primary": "#735c00",
+                        "surface-dim": "#dcd9d9",
+                        "on-primary-container": "#554300",
+                        "on-secondary-container": "#29714d",
+                        "secondary-fixed-dim": "#8ed6aa",
+                        "error": "#ba1a1a",
+                        "inverse-primary": "#e9c349",
+                        "on-error-container": "#93000a",
+                        "primary-fixed-dim": "#e9c349",
+                        "surface-bright": "#fcf9f8",
+                        "outline-variant": "#d0c5af",
+                        "on-secondary": "#ffffff",
+                        "surface-container-highest": "#e5e2e1",
+                        "surface-container-high": "#eae7e7",
+                        "secondary-container": "#a9f3c5",
+                        "on-primary": "#ffffff",
+                        "tertiary-fixed": "#ffdbcf",
+                        "on-background": "#1c1b1b",
+                        "inverse-surface": "#313030",
+                        "inverse-on-surface": "#f3f0ef",
+                        "on-tertiary-fixed-variant": "#673c2d",
+                        "surface-container-low": "#f6f3f2",
+                        "primary-container": "#d4af37",
+                        "on-error": "#ffffff",
+                        "on-secondary-fixed-variant": "#005232",
+                        "tertiary-container": "#e1a591",
+                        "on-primary-fixed-variant": "#574500",
+                        "secondary": "#226b47",
+                        "surface": "#fcf9f8",
+                        "on-tertiary-container": "#653a2b",
+                        "surface-variant": "#e5e2e1",
+                        "on-tertiary": "#ffffff",
+                        "on-surface": "#1c1b1b",
+                        "background": "#fcf9f8",
+                        "primary-fixed": "#ffe088",
+                        "on-surface-variant": "#4d4635",
+                        "secondary-fixed": "#a9f3c5",
+                        "on-tertiary-fixed": "#321206"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "margin-mobile": "20px",
+                        "container-max": "1440px",
+                        "gutter": "24px",
+                        "margin-desktop": "64px",
+                        "unit": "8px"
+                    },
+                    "fontFamily": {
+                        "display-lg": ["Playfair Display"],
+                        "headline-lg": ["Playfair Display"],
+                        "label-md": ["Hanken Grotesk"],
+                        "headline-lg-mobile": ["Playfair Display"],
+                        "headline-md": ["Playfair Display"],
+                        "body-md": ["Hanken Grotesk"],
+                        "body-lg": ["Hanken Grotesk"]
+                    },
+                    "fontSize": {
+                        "display-lg": ["64px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+                        "headline-lg": ["40px", { "lineHeight": "1.2", "fontWeight": "500" }],
+                        "label-md": ["14px", { "lineHeight": "1.0", "letterSpacing": "0.1em", "fontWeight": "600" }],
+                        "headline-lg-mobile": ["32px", { "lineHeight": "1.2", "fontWeight": "500" }],
+                        "headline-md": ["24px", { "lineHeight": "1.3", "fontWeight": "500" }],
+                        "body-md": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            background-color: #fcf9f8;
+            color: #1c1b1b;
+            overflow-x: hidden;
+        }
+
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            border: 1px solid transparent;
+            border-image: linear-gradient(to right, #E5A995, transparent) 1;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .glass-panel:hover {
+            background: rgba(255, 255, 255, 0.55);
+            backdrop-filter: blur(40px);
+            transform: translateY(-4px);
+            border-image: linear-gradient(to right, #D4AF37, #E5A995) 1;
+        }
+
+        .chasing-light {
+            position: relative;
+        }
+
+        .chasing-light::after {
+            content: '';
+            position: absolute;
+            inset: -1px;
+            background: linear-gradient(45deg, transparent 40%, rgba(229, 169, 149, 0.4), transparent 60%);
+            background-size: 200% 200%;
+            animation: moveLight 8s linear infinite;
+            z-index: -1;
+            border-radius: inherit;
+            pointer-events: none;
+        }
+
+        @keyframes moveLight {
+            0% { background-position: 200% 0%; }
+            100% { background-position: -200% 0%; }
+        }
+
+        .emblem-glow {
+            filter: drop-shadow(0 0 15px rgba(212, 175, 55, 0.4));
+            animation: pulseGlow 4s ease-in-out infinite;
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { filter: drop-shadow(0 0 10px rgba(212, 175, 55, 0.3)); }
+            50% { filter: drop-shadow(0 0 25px rgba(212, 175, 55, 0.6)); }
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .nav-active {
+            color: #735c00;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body class="flex flex-col min-h-screen">
+<!-- TopAppBar Section -->
+<header class="bg-surface/50 backdrop-blur-xl border-b border-outline-variant/30 shadow-sm shadow-primary/5 flex justify-between items-center px-margin-mobile md:px-margin-desktop py-gutter w-full sticky top-0 z-40 transition-all duration-300 ease-out">
+<div class="flex items-center">
+<h1 class="font-display-lg text-headline-md md:text-headline-lg text-primary tracking-tighter">L'Élite Grand</h1>
+</div>
+<div class="hidden md:flex items-center gap-12">
+<nav class="flex gap-8 items-center"><a class="material-symbols-outlined text-primary text-2xl hover:opacity-80 transition-opacity" href="#" title="Home">home</a><a class="material-symbols-outlined text-on-surface-variant text-2xl hover:opacity-80 transition-opacity" href="#" title="Support">help_outline</a><a class="material-symbols-outlined text-on-surface-variant text-2xl hover:opacity-80 transition-opacity" href="#" title="How to use">info</a></nav>
+
+</div>
+<div class="md:hidden">
+<button class="material-symbols-outlined text-primary text-2xl" data-icon="menu">menu</button>
+</div>
+</header>
+<main class="flex-grow relative flex flex-col items-center justify-start py-12 px-margin-mobile md:px-margin-desktop overflow-hidden"><button class="fixed left-8 top-1/2 -translate-y-1/2 z-50 w-16 h-16 rounded-full glass-panel flex items-center justify-center text-primary shadow-lg hover:shadow-primary/10 transition-all active:scale-95"><span class="material-symbols-outlined text-3xl">chevron_left</span></button>
+<!-- Ambient Background Glow -->
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120vw] h-[1228px] pointer-events-none opacity-20 -z-10">
+
+</div>
+<!-- Central Emblem Section -->
+<div class="flex flex-col items-center mb-16 relative">
+<div class="emblem-glow mb-6">
+<div class="w-32 h-32 md:w-48 md:h-48 border-2 border-primary-container rounded-full flex items-center justify-center p-4 relative overflow-hidden">
+<!-- Animated SVG Emblem -->
+
+<!-- Inner Ring -->
+<div class="absolute inset-0 border-[0.5px] border-primary-container/30 rounded-full scale-110"></div>
+</div>
+</div>
+<div class="text-center">
+<p class="font-label-md text-label-md text-primary uppercase tracking-[0.3em] mb-3">Welcome to the Extraordinary</p>
+<h2 class="font-display-lg text-headline-lg-mobile md:text-display-lg text-on-surface italic leading-none">Your Sanctuary Awaits</h2>
+</div>
+</div>
+<!-- Action Cards: Vertical Stack -->
+<section class="w-full max-w-4xl flex flex-col gap-6 md:gap-8 mb-24">
+<!-- Card 1: Check-in Walk-in -->
+<button class="glass-panel chasing-light w-full p-8 md:p-12 flex items-center justify-between group cursor-pointer text-left">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-primary/60 uppercase tracking-widest mb-2">Service d'Arrivée</span>
+<h3 class="font-headline-lg text-headline-md md:text-headline-lg text-on-surface group-hover:text-primary transition-colors">CHECK-IN (WALK-IN)</h3>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-md mt-2 opacity-0 group-hover:opacity-100 transform translate-y-2 group-hover:translate-y-0 transition-all duration-500">Begin your stay with us instantly. Our concierge will facilitate an immediate transition to your suite.</p>
+</div>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-4xl text-primary-container group-hover:scale-110 transition-transform" data-icon="login">login</span>
+<span class="material-symbols-outlined text-xl text-primary opacity-0 group-hover:opacity-100 -translate-x-4 group-hover:translate-x-0 transition-all duration-300" data-icon="arrow_forward">arrow_forward</span>
+</div>
+</button>
+<!-- Card 2: Check-in Reservation -->
+<button class="glass-panel chasing-light w-full p-8 md:p-12 flex items-center justify-between group cursor-pointer text-left">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-primary/60 uppercase tracking-widest mb-2">Priorité Réservée</span>
+<h3 class="font-headline-lg text-headline-md md:text-headline-lg text-on-surface group-hover:text-primary transition-colors">CHECK-IN (RESERVATION)</h3>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-md mt-2 opacity-0 group-hover:opacity-100 transform translate-y-2 group-hover:translate-y-0 transition-all duration-500">Expedite your arrival. Your pre-selected preferences and suite are ready for your immediate enjoyment.</p>
+</div>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-4xl text-primary-container group-hover:scale-110 transition-transform" data-icon="book_online">book_online</span>
+<span class="material-symbols-outlined text-xl text-primary opacity-0 group-hover:opacity-100 -translate-x-4 group-hover:translate-x-0 transition-all duration-300" data-icon="arrow_forward">arrow_forward</span>
+</div>
+</button>
+<!-- Card 3: Extend Stay -->
+<button class="glass-panel chasing-light w-full p-8 md:p-12 flex items-center justify-between group cursor-pointer text-left">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-primary/60 uppercase tracking-widest mb-2">Moment Prolongé</span>
+<h3 class="font-headline-lg text-headline-md md:text-headline-lg text-on-surface group-hover:text-primary transition-colors">EXTEND STAY</h3>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-md mt-2 opacity-0 group-hover:opacity-100 transform translate-y-2 group-hover:translate-y-0 transition-all duration-500">Because time here is timeless. Effortlessly request additional nights in your current residence.</p>
+</div>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-4xl text-primary-container group-hover:scale-110 transition-transform" data-icon="hourglass_empty">hourglass_empty</span>
+<span class="material-symbols-outlined text-xl text-primary opacity-0 group-hover:opacity-100 -translate-x-4 group-hover:translate-x-0 transition-all duration-300" data-icon="arrow_forward">arrow_forward</span>
+</div>
+</button>
+<!-- Card 4: Check-out -->
+<button class="glass-panel chasing-light w-full p-8 md:p-12 flex items-center justify-between group cursor-pointer text-left">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-primary/60 uppercase tracking-widest mb-2">Départ Élégant</span>
+<h3 class="font-headline-lg text-headline-md md:text-headline-lg text-on-surface group-hover:text-primary transition-colors">CHECK-OUT</h3>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-md mt-2 opacity-0 group-hover:opacity-100 transform translate-y-2 group-hover:translate-y-0 transition-all duration-500">A seamless conclusion to your journey. Review your account and depart with effortless grace.</p>
+</div>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-4xl text-primary-container group-hover:scale-110 transition-transform" data-icon="logout">logout</span>
+<span class="material-symbols-outlined text-xl text-primary opacity-0 group-hover:opacity-100 -translate-x-4 group-hover:translate-x-0 transition-all duration-300" data-icon="arrow_forward">arrow_forward</span>
+</div>
+</button>
+</section>
+<!-- Decorative Footer Quote -->
+<div class="max-w-xl text-center pb-24">
+<p class="font-headline-md italic text-on-surface-variant/70 leading-relaxed">
+                "True luxury is not the presence of things, but the absence of friction."
+            </p>
+<div class="h-px w-24 bg-gradient-to-r from-transparent via-primary-container to-transparent mx-auto mt-8"></div>
+</div>
+<button class="fixed right-8 top-1/2 -translate-y-1/2 z-50 w-16 h-16 rounded-full glass-panel flex items-center justify-center text-primary shadow-lg hover:shadow-primary/10 transition-all active:scale-95"><span class="material-symbols-outlined text-3xl">chevron_right</span></button></main>
+<!-- BottomNavBar Section (Mobile Only Visibility Logic via CSS/Tailwind) -->
+<nav class="md:hidden fixed bottom-8 left-1/2 -translate-x-1/2 w-[92%] z-50 bg-white/40 backdrop-blur-2xl rounded-full border border-tertiary-container/20 shadow-xl shadow-tertiary/10 flex justify-around items-center p-2">
+<a class="flex items-center gap-2 bg-secondary text-on-secondary rounded-full px-6 py-3 active:scale-95 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="room_service">room_service</span>
+<span class="font-label-md text-label-md uppercase tracking-widest">Concierge</span>
+</a>
+<a class="flex items-center gap-2 text-on-surface-variant px-6 py-3 active:scale-95 transition-transform duration-200 hover:bg-white/20 transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="help_center">help_center</span>
+<span class="hidden font-label-md text-label-md uppercase tracking-widest">Assistance</span>
+</a>
+<a class="flex items-center gap-2 text-on-surface-variant px-6 py-3 active:scale-95 transition-transform duration-200 hover:bg-white/20 transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="emergency">emergency</span>
+<span class="hidden font-label-md text-label-md uppercase tracking-widest">Emergency</span>
+</a>
+</nav>
+<!-- Desktop Navigation Anchors (Bottom Right Assistance) -->
+<div class="hidden md:fixed bottom-8 right-8 z-50 flex flex-col gap-4">
+<button class="w-16 h-16 rounded-full bg-secondary text-on-secondary flex items-center justify-center shadow-lg hover:shadow-secondary/20 transition-all group overflow-hidden">
+<span class="material-symbols-outlined text-3xl" data-icon="room_service">room_service</span>
+<span class="absolute right-20 bg-secondary px-4 py-2 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap font-label-md">CONCIERGE</span>
+</button>
+<button class="w-16 h-16 rounded-full bg-white/60 backdrop-blur-xl border border-primary-container/30 text-primary flex items-center justify-center shadow-lg hover:shadow-primary/10 transition-all group overflow-hidden">
+<span class="material-symbols-outlined text-3xl" data-icon="help_center">help_center</span>
+<span class="absolute right-20 bg-white/80 px-4 py-2 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap font-label-md">ASSISTANCE</span>
+</button>
+</div>
+<!-- Micro-interactions Script -->
+<script>
+        document.querySelectorAll('.glass-panel').forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                
+                // Dynamic border intensity follow
+                card.style.borderImage = `radial-gradient(circle at ${x}px ${y}px, #D4AF37, rgba(229, 169, 149, 0.2)) 1`;
+            });
+            
+            card.addEventListener('mouseleave', () => {
+                card.style.borderImage = `linear-gradient(to right, #E5A995, transparent) 1`;
+            });
+        });
+    </script>
+
+
+
+
+</body></html>
